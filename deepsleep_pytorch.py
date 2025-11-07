@@ -9,11 +9,11 @@ class AccExtractor(nn.Module):
         super(AccExtractor, self).__init__()
 
         # First conv block
-        self.conv1 = nn.Conv1d(in_channels=1, out_channels=64, kernel_size=24, stride=6, padding=12)
+        self.conv1 = nn.Conv1d(in_channels=1, out_channels=64, kernel_size=24, stride=6, padding='same')
         self.bn1 = nn.BatchNorm1d(64)
 
         # Second conv block
-        self.conv2 = nn.Conv1d(in_channels=64, out_channels=64, kernel_size=8, stride=2, padding=4)
+        self.conv2 = nn.Conv1d(in_channels=64, out_channels=64, kernel_size=8, stride=2, padding='same')
         self.bn2 = nn.BatchNorm1d(64)
 
         # First pooling and dropout
@@ -21,11 +21,11 @@ class AccExtractor(nn.Module):
         self.dropout1 = nn.Dropout(0.5)
 
         # Third conv block
-        self.conv3 = nn.Conv1d(in_channels=64, out_channels=128, kernel_size=4, stride=1, padding=2)
+        self.conv3 = nn.Conv1d(in_channels=64, out_channels=128, kernel_size=4, stride=1, padding='same')
         self.bn3 = nn.BatchNorm1d(128)
 
         # Fourth conv block
-        self.conv4 = nn.Conv1d(in_channels=128, out_channels=128, kernel_size=4, stride=1, padding=2)
+        self.conv4 = nn.Conv1d(in_channels=128, out_channels=128, kernel_size=4, stride=1, padding='same')
         self.bn4 = nn.BatchNorm1d(128)
 
         # Second pooling and dropout
@@ -80,16 +80,16 @@ class CrossAxisAttention(nn.Module):
         super(CrossAxisAttention, self).__init__()
 
         # For x axis
-        self.conv_x_from_y = nn.Conv1d(n_channels, n_channels, kernel_size, padding=kernel_size//2)
-        self.conv_x_from_z = nn.Conv1d(n_channels, n_channels, kernel_size, padding=kernel_size//2)
+        self.conv_x_from_y = nn.Conv1d(n_channels, n_channels, kernel_size, padding='same')
+        self.conv_x_from_z = nn.Conv1d(n_channels, n_channels, kernel_size, padding='same')
 
         # For y axis
-        self.conv_y_from_x = nn.Conv1d(n_channels, n_channels, kernel_size, padding=kernel_size//2)
-        self.conv_y_from_z = nn.Conv1d(n_channels, n_channels, kernel_size, padding=kernel_size//2)
+        self.conv_y_from_x = nn.Conv1d(n_channels, n_channels, kernel_size, padding='same')
+        self.conv_y_from_z = nn.Conv1d(n_channels, n_channels, kernel_size, padding='same')
 
         # For z axis
-        self.conv_z_from_x = nn.Conv1d(n_channels, n_channels, kernel_size, padding=kernel_size//2)
-        self.conv_z_from_y = nn.Conv1d(n_channels, n_channels, kernel_size, padding=kernel_size//2)
+        self.conv_z_from_x = nn.Conv1d(n_channels, n_channels, kernel_size, padding='same')
+        self.conv_z_from_y = nn.Conv1d(n_channels, n_channels, kernel_size, padding='same')
 
     def forward(self, x, y, z):
         # Cross attention for x
@@ -116,9 +116,9 @@ class SelfAttention(nn.Module):
     def __init__(self, n_channels, kernel_size=4):
         super(SelfAttention, self).__init__()
 
-        self.conv_x = nn.Conv1d(n_channels, n_channels, kernel_size, padding=kernel_size//2)
-        self.conv_y = nn.Conv1d(n_channels, n_channels, kernel_size, padding=kernel_size//2)
-        self.conv_z = nn.Conv1d(n_channels, n_channels, kernel_size, padding=kernel_size//2)
+        self.conv_x = nn.Conv1d(n_channels, n_channels, kernel_size, padding='same')
+        self.conv_y = nn.Conv1d(n_channels, n_channels, kernel_size, padding='same')
+        self.conv_z = nn.Conv1d(n_channels, n_channels, kernel_size, padding='same')
 
     def forward(self, x, y, z):
         SA_x = torch.sigmoid(self.conv_x(x))
